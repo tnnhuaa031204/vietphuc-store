@@ -82,7 +82,7 @@
                         @elseif($order->payment_status === 'pending')
                             <span class="badge bg-warning text-dark">Chờ thanh toán</span>
                         @else
-                            <span class="badge bg-danger">Chưa thanh toán</span>
+                            <span class="badge bg-warning text-dark">Chờ thanh toán</span>
                         @endif
                     </div>
                 </div>
@@ -94,6 +94,23 @@
                     <div class="col-7 price-text fs-5">{{ number_format($order->total_amount, 0, ',', '.') }} đ</div>
                 </div>
             </div>
+
+            {{-- ✅ QR SePay: hiện khi đơn QR chưa thanh toán, tự kiểm tra trạng thái --}}
+            @if($order->payment_method === 'qr' && $order->payment_status !== 'paid')
+                <div id="sepay-box" class="text-center p-3 mb-4 bg-white border rounded">
+                    <p class="fw-bold mb-2" style="color: #6b1110;">Quét mã QR để thanh toán</p>
+                    <img src="{{ $order->sepayQrUrl() }}" class="img-fluid border p-2"
+                         style="max-width: 260px;" alt="QR thanh toán">
+                    <p class="small mb-1 mt-2">
+                        Số tiền: <strong>{{ number_format($order->total_amount, 0, ',', '.') }} đ</strong><br>
+                        Nội dung: <strong>{{ $order->transferContent() }}</strong>
+                    </p>
+                    <p class="small text-muted mb-0">
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                        Đang chờ thanh toán... Trang sẽ tự cập nhật khi nhận được tiền.
+                    </p>
+                </div>
+            @endif
 
             {{-- Nút hành động --}}
             <div class="d-grid gap-2 d-md-flex justify-content-md-center">
@@ -116,5 +133,20 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @if($order->payment_method === 'qr' && $order->payment_status !== 'paid')
+    <script>
+        // Hỏi server mỗi 4 giây; khi SePay báo đã nhận tiền thì tải lại trang
+        const timer = setInterval(async () => {
+            try {
+                const res = await fetch("{{ route('checkout.status', $order->id) }}", {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.paid) { clearInterval(timer); location.reload(); }
+            } catch (e) { /* bỏ qua lỗi mạng tạm thời */ }
+        }, 4000);
+    </script>
+    @endif
 </body>
 </html>

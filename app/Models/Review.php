@@ -9,7 +9,19 @@ class Review extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['product_id', 'user_id', 'rating', 'comment'];
+    protected $fillable = ['product_id', 'user_id', 'rating', 'comment', 'is_visible'];
+
+    protected $casts = [
+        'is_visible' => 'boolean',
+    ];
+
+    /**
+     * Chỉ lấy đánh giá đang được hiển thị công khai
+     */
+    public function scopeVisible($query)
+    {
+        return $query->where('is_visible', true);
+    }
 
     /**
      * Mỗi đánh giá thuộc về 1 người dùng (User)

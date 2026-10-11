@@ -56,9 +56,14 @@
                             @elseif($order->payment_status === 'pending')
                                 <span class="badge bg-warning text-dark">Chờ thanh toán</span>
                             @else
-                                <span class="badge bg-danger">Chưa thanh toán</span>
+                                <span class="badge bg-warning text-dark">Chờ thanh toán</span>
                             @endif
                         </p>
+                        @if($order->canPayOnline())
+                            <a href="{{ route('checkout.payment', $order->id) }}" class="btn btn-warning fw-bold mb-3">
+                                Thanh toán ngay
+                            </a>
+                        @endif
                         <p><strong>Trạng thái đơn hàng:</strong>
                             @switch($order->order_status)
                                 @case('pending')   <span class="badge bg-warning text-dark">Chờ xác nhận</span> @break

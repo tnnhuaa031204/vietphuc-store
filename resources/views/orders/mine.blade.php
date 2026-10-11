@@ -67,6 +67,13 @@
                                 <a href="{{ route('orders.show', $order->id) }}" class="btn btn-sm btn-gold-outline">
                                  Xem chi tiết
                                 </a>
+
+                                {{-- ✅ Đơn chưa thanh toán → cho thanh toán lại --}}
+                                @if($order->canPayOnline())
+                                    <a href="{{ route('checkout.payment', $order->id) }}" class="btn btn-sm btn-warning fw-bold mt-1">
+                                        Thanh toán
+                                    </a>
+                                @endif
                             </td>
                         </tr>
                     @empty

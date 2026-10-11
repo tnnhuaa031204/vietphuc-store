@@ -138,12 +138,23 @@ class OrderController extends Controller
     public function paymentForm($id)
     {
         $order = Order::where('user_id', Auth::id())->findOrFail($id);
+
+        if (! $order->canPayOnline()) {
+            return redirect()->route('orders.show', $order->id)
+                ->with('success', 'Đơn hàng này không cần thanh toán thêm.');
+        }
+
         return view('checkout.payment', compact('order'));
     }
 
     public function processPayment(Request $request, $id)
     {
         $order = Order::where('user_id', Auth::id())->findOrFail($id);
+
+        if (! $order->canPayOnline()) {
+            return redirect()->route('orders.show', $order->id)
+                ->with('success', 'Đơn hàng này không cần thanh toán thêm.');
+        }
 
         $validated = $request->validate([
             'payment_method' => 'required|in:cod,qr',
@@ -236,5 +247,19 @@ class OrderController extends Controller
     {
         session()->forget('voucher');
         return back()->with('voucher_success', 'Đã hủy áp dụng voucher.');
+    }
+
+    // ==========================================
+    // KIỂM TRA TRẠNG THÁI THANH TOÁN (trang đặt hàng thành công gọi định kỳ)
+    // ==========================================
+    public function paymentStatus($id)
+    {
+        $order = Order::where('user_id', Auth::id())->findOrFail($id);
+
+        return response()->json([
+            'paid'           => $order->payment_status === 'paid',
+            'payment_status' => $order->payment_status,
+            'order_status'   => $order->order_status,
+        ]);
     }
 }

@@ -75,9 +75,20 @@ class AdminOrderController extends Controller
             }
 
             // Cập nhật trạng thái đơn hàng
-            $order->update([
-                'order_status' => $newStatus,
-            ]);
+            $data = ['order_status' => $newStatus];
+
+            // ✅ COD: tự động cập nhật trạng thái thanh toán theo trạng thái đơn
+            //    - Hoàn thành (đã giao + thu tiền) → Đã thanh toán
+            //    - Rời khỏi trạng thái Hoàn thành (hoàn tác) → Chưa thanh toán
+            if ($order->payment_method === 'cod') {
+                if ($newStatus === 'completed') {
+                    $data['payment_status'] = 'paid';
+                } elseif ($oldStatus === 'completed') {
+                    $data['payment_status'] = 'unpaid';
+                }
+            }
+
+            $order->update($data);
 
             DB::commit();
             return back()->with('success', 'Cập nhật trạng thái đơn hàng thành công!');
@@ -89,20 +100,13 @@ class AdminOrderController extends Controller
     }
 
     // ==========================================
-    // CẬP NHẬT TRẠNG THÁI THANH TOÁN
+    // TRẠNG THÁI THANH TOÁN (trang chi tiết đơn gọi định kỳ để tự cập nhật)
     // ==========================================
-    public function updatePaymentStatus(Request $request, Order $order)
+    public function paymentStatus(Order $order)
     {
-        $validated = $request->validate([
-            'payment_status' => 'required|in:unpaid,pending,paid',
+        return response()->json([
+            'payment_status' => $order->payment_status,
+            'order_status'   => $order->order_status,
         ]);
-
-        // ✅ Admin có thể cập nhật cho cả COD và QR
-        // (với QR tĩnh, admin xác nhận thủ công sau khi kiểm tra tài khoản ngân hàng)
-        $order->update([
-            'payment_status' => $validated['payment_status'],
-        ]);
-
-        return back()->with('success', 'Cập nhật trạng thái thanh toán thành công!');
     }
 }

@@ -35,4 +35,17 @@ class ReviewController extends Controller
         // 4. Quay lại trang chi tiết sản phẩm và thông báo thành công
         return back()->with('success', 'Đánh giá sắc phục của bạn đã được gửi thành công!');
     }
+
+    /**
+     * Danh sách đánh giá của chính khách hàng đang đăng nhập
+     */
+    public function mine()
+    {
+        $reviews = Review::with('product')
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->paginate(10);
+
+        return view('reviews.mine', compact('reviews'));
+    }
 }

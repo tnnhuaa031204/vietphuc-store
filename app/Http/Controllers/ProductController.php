@@ -69,7 +69,7 @@ class ProductController extends Controller
     {
         $product = Product::where('slug', $slug)
             ->where('is_active', true)
-            ->with(['category', 'reviews.user'])
+            ->with(['category', 'reviews' => fn ($q) => $q->visible()->with('user')])
             ->firstOrFail();
 
         return view('products.show', compact('product'));

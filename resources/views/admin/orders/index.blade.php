@@ -60,6 +60,16 @@
                 Dashboard
             </a>
 
+            {{-- Báo cáo thống kê --}}
+            <div class="menu-heading">
+                Báo cáo
+            </div>
+
+            <a href="{{ route('admin.reports.index') }}" class="mb-1">
+                <i class="bi bi-graph-up-arrow me-2"></i>
+                Báo cáo thống kê
+            </a>
+
             {{-- Quản lý đơn hàng --}}
             <div class="menu-heading">
                 Quản lý đơn hàng
@@ -78,6 +88,11 @@
             <a href="{{ route('admin.products.index') }}" class="mb-1">
                 <i class="bi bi-box-seam me-2"></i>
                 Sản phẩm
+            </a>
+
+            <a href="{{ route('admin.reviews.index') }}" class="mb-1">
+                <i class="bi bi-star me-2"></i>
+                Đánh giá
             </a>
 
             {{-- Quản lý Voucher --}}
@@ -155,6 +170,7 @@
                                     <th>Số điện thoại</th>
                                     <th>Tổng tiền</th>
                                     <th>Trạng thái</th>
+                                    <th>Thanh toán</th>
                                     <th>Ngày đặt</th>
                                     <th class="text-center">Thao tác</th>
                                 </tr>
@@ -236,6 +252,17 @@
 
                                         {{-- Ngày đặt --}}
                                         <td>
+                                            <span class="badge bg-info text-dark">{{ strtoupper($order->payment_method) }}</span>
+                                            @if($order->payment_status === 'paid')
+                                                <span class="badge bg-success">Đã thanh toán</span>
+                                            @elseif($order->payment_status === 'pending')
+                                                <span class="badge bg-warning text-dark">Chờ thanh toán</span>
+                                            @else
+                                                <span class="badge bg-warning text-dark">Chờ thanh toán</span>
+                                            @endif
+                                        </td>
+
+                                        <td>
                                             {{ $order->created_at?->format('d/m/Y H:i') }}
                                         </td>
 
@@ -258,7 +285,7 @@
 
                                     <tr>
 
-                                        <td colspan="7"
+                                        <td colspan="8"
                                             class="text-center py-4 text-muted">
 
                                             Chưa có đơn hàng nào.
@@ -294,6 +321,13 @@
 
     {{-- Bootstrap JS --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    {{-- Có đơn QR đang chờ thanh toán → tự tải lại danh sách mỗi 10 giây để thấy trạng thái mới --}}
+    @if($orders->contains(fn ($o) => $o->payment_method === 'qr' && $o->payment_status === 'pending' && $o->order_status !== 'cancelled'))
+    <script>
+        setTimeout(() => location.reload(), 10000);
+    </script>
+    @endif
 
 </body>
 </html>

@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminVoucherController;   // ✅ THÊM DÒNG NÀY
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\AdminReviewController;   // ✅ Quản lý đánh giá   // ✅ Báo cáo thống kê
 
 /*
 |--------------------------------------------------------------------------
@@ -61,11 +63,17 @@ Route::middleware('auth')->group(function () {
     // Đặt hàng thành công
     Route::get('/checkout/success/{id}', [OrderController::class, 'success'])->name('checkout.success');
 
+    // ✅ Kiểm tra trạng thái thanh toán (SePay)
+    Route::get('/checkout/status/{id}', [OrderController::class, 'paymentStatus'])->name('checkout.status');
+
     // Lịch sử đơn hàng cá nhân
     Route::get('/my-orders', [OrderController::class, 'mine'])->name('orders.mine');
 
     // Xem chi tiết đơn hàng của user
     Route::get('/my-orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+
+    // ✅ Đánh giá của tôi
+    Route::get('/my-reviews', [ReviewController::class, 'mine'])->name('reviews.mine');
 
     // Áp dụng / hủy voucher
     Route::post('/checkout/apply-voucher', [OrderController::class, 'applyVoucher'])->name('checkout.applyVoucher');
@@ -80,17 +88,25 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->as('admin.')->group(funct
     // Trang Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // ✅ Báo cáo thống kê
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+
     // Quản lý đơn hàng
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
     Route::patch('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])->name('orders.updateStatus');
-    Route::patch('/orders/{order}/payment-status', [AdminOrderController::class, 'updatePaymentStatus'])->name('orders.updatePaymentStatus');
+    Route::get('/orders/{order}/payment-status', [AdminOrderController::class, 'paymentStatus'])->name('orders.paymentStatus');
 
     // Quản lý sản phẩm (CRUD đầy đủ)
     Route::resource('products', AdminProductController::class);
 
     // ✅ Quản lý voucher
     Route::resource('vouchers', AdminVoucherController::class);
+
+    // ✅ Quản lý đánh giá sản phẩm
+    Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+    Route::patch('/reviews/{review}/toggle', [AdminReviewController::class, 'toggle'])->name('reviews.toggle');
+    Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
 });
 
 Route::middleware('auth')->group(function () {

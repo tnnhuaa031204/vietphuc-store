@@ -39,6 +39,9 @@
                     {{-- Nút xem Đơn hàng cá nhân --}}
                     <a href="{{ route('orders.mine') }}" class="btn btn-outline-warning btn-sm me-1">Đơn hàng</a>
 
+                    {{-- Nút xem Đánh giá của tôi --}}
+                    <a href="{{ route('reviews.mine') }}" class="btn btn-outline-warning btn-sm me-1">Đánh giá</a>
+
                     {{-- Nút Đăng xuất --}}
                     <form action="{{ route('logout') }}" method="POST" class="d-inline">
                         @csrf

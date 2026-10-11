@@ -34,5 +34,40 @@ class Order extends Model
     public function voucher()
     {
          return $this->belongsTo(Voucher::class);
-    }   
+    }
+
+    /**
+     * Nội dung chuyển khoản chuẩn của đơn hàng (webhook SePay dựa vào đây để khớp đơn)
+     */
+    public function transferContent(): string
+    {
+        return 'DH' . $this->id;
+    }
+
+    /**
+     * Link ảnh QR động của SePay (đã điền sẵn số tiền + nội dung chuyển khoản)
+     */
+    public function sepayQrUrl(): string
+    {
+        // Chưa cấu hình SePay trong .env → dùng tạm ảnh QR tĩnh để không bị lỗi ảnh
+        if (! config('services.sepay.bank_account') || ! config('services.sepay.bank_code')) {
+            return asset('images/qr-payment.jpg');
+        }
+
+        return 'https://qr.sepay.vn/img?' . http_build_query([
+            'acc'    => config('services.sepay.bank_account'),
+            'bank'   => config('services.sepay.bank_code'),
+            'amount' => (int) round($this->total_amount),
+            'des'    => $this->transferContent(),
+        ]);
+    }
+
+    /**
+     * Đơn còn có thể thanh toán online: chưa thanh toán và chưa giao / chưa hủy
+     */
+    public function canPayOnline(): bool
+    {
+        return $this->payment_status !== 'paid'
+            && in_array($this->order_status, ['pending', 'confirmed'], true);
+    }
 }

@@ -61,6 +61,16 @@
                 Dashboard
             </a>
 
+            {{-- Báo cáo thống kê --}}
+            <div class="menu-heading">
+                Báo cáo
+            </div>
+
+            <a href="{{ route('admin.reports.index') }}" class="mb-1">
+                <i class="bi bi-graph-up-arrow me-2"></i>
+                Báo cáo thống kê
+            </a>
+
             {{-- Quản lý đơn hàng --}}
             <div class="menu-heading">
                 Quản lý đơn hàng
@@ -79,6 +89,11 @@
             <a href="{{ route('admin.products.index') }}" class="mb-1">
                 <i class="bi bi-box-seam me-2"></i>
                 Sản phẩm
+            </a>
+
+            <a href="{{ route('admin.reviews.index') }}" class="mb-1">
+                <i class="bi bi-star me-2"></i>
+                Đánh giá
             </a>
 
             {{-- Quản lý Voucher --}}

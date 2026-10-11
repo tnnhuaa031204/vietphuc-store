@@ -35,6 +35,12 @@ return [
         ],
     ],
     'sepay' => [
-    'webhook_token' => env('SEPAY_WEBHOOK_TOKEN'),
+        // API Key khai báo ở mục Webhooks trên my.sepay.vn
+        'webhook_token' => env('SEPAY_WEBHOOK_TOKEN'),
+
+        // Thông tin tài khoản nhận tiền (dùng để tạo QR động)
+        'bank_account'  => env('SEPAY_BANK_ACCOUNT'),
+        'bank_code'     => env('SEPAY_BANK_CODE'),   // VD: MBBank, Vietcombank, ACB, BIDV...
+        'account_name'  => env('SEPAY_ACCOUNT_NAME'),
     ],
 ];

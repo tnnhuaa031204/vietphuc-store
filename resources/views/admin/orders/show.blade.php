@@ -85,6 +85,11 @@
                 Sản phẩm
             </a>
 
+            <a href="{{ route('admin.reviews.index') }}" class="mb-1">
+                <i class="bi bi-star me-2"></i>
+                Đánh giá
+            </a>
+
 
             {{-- Quản lý Voucher --}}
             <div class="menu-heading">
@@ -251,9 +256,7 @@
 
                                 @else
 
-                                    <span class="badge bg-danger">
-                                        Chưa thanh toán
-                                    </span>
+                                    <span class="badge bg-warning text-dark">Chờ thanh toán</span>
 
                                 @endif
 
@@ -335,63 +338,7 @@
                             </form>
 
 
-                            {{-- ================= CẬP NHẬT TRẠNG THÁI THANH TOÁN ================= --}}
-                            <form action="{{ route('admin.orders.updatePaymentStatus', $order->id) }}"
-                                  method="POST">
 
-                                @csrf
-                                @method('PATCH')
-
-                                <label class="form-label fw-bold">
-                                    Cập nhật trạng thái thanh toán:
-                                </label>
-
-                                <div class="input-group">
-
-                                    <select name="payment_status"
-                                            class="form-select">
-
-                                        <option value="unpaid"
-                                            {{ $order->payment_status == 'unpaid' ? 'selected' : '' }}>
-                                            Chưa thanh toán
-                                        </option>
-
-                                        <option value="pending"
-                                            {{ $order->payment_status == 'pending' ? 'selected' : '' }}>
-                                            Chờ thanh toán
-                                        </option>
-
-                                        <option value="paid"
-                                            {{ $order->payment_status == 'paid' ? 'selected' : '' }}>
-                                            Đã thanh toán
-                                        </option>
-
-                                    </select>
-
-                                    <button type="submit"
-                                            class="btn btn-success">
-                                        Lưu
-                                    </button>
-
-                                </div>
-
-                                <small class="text-muted">
-
-                                    @if($order->payment_method === 'cod')
-
-                                        Áp dụng cho đơn hàng COD —
-                                        xác nhận sau khi giao hàng thành công.
-
-                                    @else
-
-                                        Áp dụng cho đơn hàng QR —
-                                        xác nhận sau khi kiểm tra tài khoản ngân hàng.
-
-                                    @endif
-
-                                </small>
-
-                            </form>
 
                         </div>
 
@@ -558,6 +505,22 @@
 
     {{-- Bootstrap JS --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @if($order->payment_method === 'qr' && $order->payment_status !== 'paid' && $order->order_status !== 'cancelled')
+    <script>
+        // Đơn QR chưa thanh toán: tự kiểm tra, khi SePay báo đã nhận tiền thì tải lại trang
+        const payTimer = setInterval(async () => {
+            try {
+                const res = await fetch("{{ route('admin.orders.paymentStatus', $order->id) }}", {
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.payment_status === 'paid') { clearInterval(payTimer); location.reload(); }
+            } catch (e) {}
+        }, 5000);
+    </script>
+    @endif
 
 </body>
 </html>

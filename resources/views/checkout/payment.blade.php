@@ -60,7 +60,7 @@
                         <div class="form-check mb-3 p-3 border rounded" style="border-color: #d4af37 !important;">
                             <input class="form-check-input" type="radio" name="payment_method"
                                    id="method-qr" value="qr"
-                                   {{ old('payment_method') === 'qr' ? 'checked' : '' }}>
+                                   {{ old('payment_method', $order->payment_status === 'pending' ? $order->payment_method : null) === 'qr' ? 'checked' : '' }}>
                             <label class="form-check-label fw-semibold" for="method-qr">
                                 Thanh toán bằng QR
                             </label>
@@ -69,12 +69,14 @@
 
                         {{-- Khối QR (ẩn/hiện theo lựa chọn) --}}
                         <div id="qr-box" class="text-center my-3 p-3 bg-white border rounded"
-                             style="display: {{ old('payment_method') === 'qr' ? 'block' : 'none' }};">
+                             style="display: {{ old('payment_method', $order->payment_status === 'pending' ? $order->payment_method : null) === 'qr' ? 'block' : 'none' }};">
                             <p class="fw-bold mb-2">Mã QR thanh toán</p>
-                            <img src="{{ asset('images/qr-payment.jpg') }}"
+                            <img src="{{ $order->sepayQrUrl() }}"
                                  class="img-fluid border p-2" style="max-width: 250px;" alt="QR Code">
                             <p class="text-muted small mb-0 mt-2">
-                                Nội dung chuyển khoản: <strong>DH{{ $order->id }}</strong>
+                                Số tiền: <strong>{{ number_format($order->total_amount, 0, ',', '.') }} đ</strong><br>
+                                Nội dung chuyển khoản: <strong>{{ $order->transferContent() }}</strong><br>
+                                <span class="text-danger">Vui lòng không sửa số tiền và nội dung để hệ thống tự xác nhận.</span>
                             </p>
                         </div>
 
