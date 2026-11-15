@@ -195,7 +195,7 @@
 
                 <div class="col-lg-6 text-center">
                     <div class="p-3 bg-white rounded shadow-sm border" style="border-color: #d4af37 !important;">
-                        <img src="{{ asset('images/products/nhat-binh.png') }}" alt="Hoa Nghiêm Việt Phục" class="img-fluid rounded" style="max-height: 450px; width: 100%; object-fit: cover;">
+                        <img src="{{ asset('images/banner.jpg') }}" alt="Hoa Nghiêm Việt Phục" class="img-fluid rounded" style="max-height: 450px; width: 100%; object-fit: cover;">
                     </div>
                 </div>
             </div>

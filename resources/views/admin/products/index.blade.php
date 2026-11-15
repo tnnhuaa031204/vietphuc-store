@@ -177,6 +177,22 @@
 
             @endif
 
+            @if(session('error'))
+
+                <div class="alert alert-warning alert-dismissible fade show"
+                     role="alert">
+
+                    {{ session('error') }}
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+
+            @endif
+
 
             {{-- ================= DANH SÁCH SẢN PHẨM ================= --}}
             <div class="card shadow-sm border-0">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\OrderDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -104,6 +105,16 @@ class AdminProductController extends Controller
     // 6. Xóa sản phẩm
     public function destroy(Product $product)
     {
+        // Sản phẩm đã nằm trong đơn hàng thì không xóa được (giữ lịch sử đơn) → chuyển sang ẩn
+        if (OrderDetail::where('product_id', $product->id)->exists()) {
+            $product->is_active = false;
+            $product->save();
+
+            return redirect()
+                ->route('admin.products.index')
+                ->with('error', 'Sản phẩm "' . $product->name . '" đã có trong đơn hàng nên không thể xóa. Hệ thống đã chuyển sang trạng thái ẩn.');
+        }
+
         if ($product->image && file_exists(public_path($product->image))) {
             @unlink(public_path($product->image));
         }
