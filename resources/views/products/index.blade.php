@@ -140,7 +140,7 @@
             @forelse($products as $product)
                 <div class="col-12 col-sm-6 col-md-4 col-lg-3">
                     <div class="card card-product h-100 shadow-sm">
-                        <img src="{{ asset($product->image ?? 'images/products/default.jpg') }}" class="card-img-top" alt="{{ $product->name }}">
+                        <img src="{{ asset($product->image ?? 'images/products/default.svg') }}" class="card-img-top" alt="{{ $product->name }}">
                         <div class="card-body d-flex flex-column text-center">
                             <span class="badge badge-cat align-self-center mb-2 px-3 py-1">{{ $product->category->name ?? 'Chưa phân loại' }}</span>
                             <h5 class="card-title fw-bold my-2">{{ $product->name }}</h5>

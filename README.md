@@ -4,7 +4,7 @@ Website thương mại điện tử bán trang phục truyền thống Việt Na
 
 ## 🛠 Công nghệ sử dụng
 
-- **Backend:** Laravel 11+, PHP 8.2+
+- **Backend:** Laravel 13, PHP 8.3+
 - **Database:** MySQL
 - **Frontend:** Blade, Bootstrap 5, Bootstrap Icons
 - **Font:** Google Fonts (Merriweather, Montserrat)
@@ -37,7 +37,7 @@ Website thương mại điện tử bán trang phục truyền thống Việt Na
 ## 🚀 Cài đặt
 
 ### Yêu cầu
-- PHP >= 8.2
+- PHP >= 8.3
 - Composer
 - MySQL >= 5.7
 
@@ -59,10 +59,11 @@ php artisan key:generate
 # Mở MySQL Workbench hoặc phpMyAdmin, tạo database:
 # CREATE DATABASE db_vietphuc CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-# 5. Import dữ liệu mẫu (nếu có file .sql)
-mysql -u root -p db_vietphuc < db_vietphuc.sql
+# 5. Khởi tạo dữ liệu
+# Cách A: import file dump (nếu bạn có; file này KHÔNG được đưa lên repo)
+mysql -u root -p db_vietphuc < database/dumps/db_vietphuc.sql
 
-# Hoặc chạy migration nếu không có file .sql:
+# Cách B: chạy migration nếu không có file .sql:
 php artisan migrate
 
 # 6. Tạo symbolic link cho storage
@@ -70,3 +71,4 @@ php artisan storage:link
 
 # 7. Chạy project
 php artisan serve
+```

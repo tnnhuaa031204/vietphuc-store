@@ -132,7 +132,7 @@
         <div class="row g-5 align-items-center">
             <!-- Ảnh sản phẩm -->
             <div class="col-md-6 text-center">
-                <img src="{{ asset($product->image ?? 'images/products/default.jpg') }}" 
+                <img src="{{ asset($product->image ?? 'images/products/default.svg') }}" 
                      class="img-fluid w-100 product-img shadow-sm" 
                      alt="{{ $product->name }}">
             </div>

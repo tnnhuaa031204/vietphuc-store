@@ -27,3 +27,6 @@ Homestead.yaml
 Thumbs.db
 
 database/dumps/*.sql
+
+# Công cụ chạy cục bộ, không đưa lên repo
+ngrok.exe

@@ -36,7 +36,7 @@ class CategoryAndProductSeeder extends Seeder
             'price' => 3500000,
             'stock' => 10,
             'material' => 'Lụa tơ tằm',
-            'image' => 'images/products/nhat-binh.png',
+            'image' => null, // ảnh được tải lên qua trang admin
             'is_active' => true
         ]);
 
@@ -48,7 +48,7 @@ class CategoryAndProductSeeder extends Seeder
             'price' => 1800000,
             'stock' => 15,
             'material' => 'Gấm cao cấp',
-            'image' => 'images/products/ngu-than.png',
+            'image' => null, // ảnh được tải lên qua trang admin
             'is_active' => true
         ]);
 
@@ -60,7 +60,7 @@ class CategoryAndProductSeeder extends Seeder
             'price' => 250000,
             'stock' => 50,
             'material' => 'Lụa Satin',
-            'image' => 'images/products/bandana.png',
+            'image' => null, // ảnh được tải lên qua trang admin
             'is_active' => true
         ]);
     }

@@ -90,7 +90,7 @@
                                 <td class="ps-3">
                                     <div class="d-flex align-items-center gap-3">
                                         <a href="{{ route('products.show', $item['slug'] ?? $id) }}">
-                                            <img src="{{ asset($item['image'] ?? 'images/products/default.jpg') }}" width="60" height="60" style="object-fit: cover;" class="rounded border">
+                                            <img src="{{ asset($item['image'] ?? 'images/products/default.svg') }}" width="60" height="60" style="object-fit: cover;" class="rounded border">
                                         </a>
                                         <a href="{{ route('products.show', $item['slug'] ?? $id) }}" class="product-link fw-bold">
                                             {{ $item['name'] }}
