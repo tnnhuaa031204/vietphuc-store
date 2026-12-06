@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\UserEvent;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -22,6 +23,8 @@ class CartController extends Controller
         $product = Product::findOrFail($id);
         $cart = session()->get('cart', []);
         $quantity = $request->input('quantity', 1);
+
+        UserEvent::record(UserEvent::ADD_TO_CART, $product->id);
 
         if (isset($cart[$id])) {
             $cart[$id]['quantity'] += $quantity;

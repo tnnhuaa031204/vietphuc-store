@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\UserEvent;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -19,6 +20,12 @@ class ProductController extends Controller
         // 1. Lọc theo từ khóa tìm kiếm (Tên hoặc Mô tả)
         if ($request->filled('keyword')) {
             $keyword = $request->keyword;
+
+            // Chỉ ghi nhận lượt tìm kiếm ở trang đầu, tránh đếm lặp khi chuyển trang
+            if ((int) $request->input('page', 1) === 1) {
+                UserEvent::record(UserEvent::SEARCH, null, (string) $keyword);
+            }
+
             $query->where(function ($q) use ($keyword) {
                 $q->where('name', 'like', "%{$keyword}%")
                   ->orWhere('description', 'like', "%{$keyword}%");
@@ -71,6 +78,8 @@ class ProductController extends Controller
             ->where('is_active', true)
             ->with(['category', 'reviews' => fn ($q) => $q->visible()->with('user')])
             ->firstOrFail();
+
+        UserEvent::record(UserEvent::VIEW, $product->id);
 
         return view('products.show', compact('product'));
     }

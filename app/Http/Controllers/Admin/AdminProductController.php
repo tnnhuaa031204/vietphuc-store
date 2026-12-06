@@ -37,6 +37,11 @@ class AdminProductController extends Controller
             'stock'       => 'required|integer|min:0',
             'category_id' => 'required|exists:categories,id',
             'description' => 'nullable|string',
+            'material'    => 'nullable|string|max:100',
+            'color'       => 'nullable|string|max:150',
+            'pattern'     => 'nullable|string|max:100',
+            'occasion'    => 'nullable|string|max:150',
+            'gender'      => 'nullable|in:nam,nu,unisex',
             'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
@@ -77,6 +82,11 @@ class AdminProductController extends Controller
             'stock'       => 'required|integer|min:0',
             'category_id' => 'required|exists:categories,id',
             'description' => 'nullable|string',
+            'material'    => 'nullable|string|max:100',
+            'color'       => 'nullable|string|max:150',
+            'pattern'     => 'nullable|string|max:100',
+            'occasion'    => 'nullable|string|max:150',
+            'gender'      => 'nullable|in:nam,nu,unisex',
             'image'       => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 

@@ -4,7 +4,7 @@ Website thương mại điện tử bán trang phục truyền thống Việt Na
 
 ## 🛠 Công nghệ sử dụng
 
-- **Backend:** Laravel 13, PHP 8.3+
+- **Backend:** Laravel 13, PHP 8.4+
 - **Database:** MySQL
 - **Frontend:** Blade, Bootstrap 5, Bootstrap Icons
 - **Font:** Google Fonts (Merriweather, Montserrat)
@@ -37,7 +37,7 @@ Website thương mại điện tử bán trang phục truyền thống Việt Na
 ## 🚀 Cài đặt
 
 ### Yêu cầu
-- PHP >= 8.3
+- PHP >= 8.4.1 (các gói Symfony 8 trong `composer.lock` yêu cầu phiên bản này)
 - Composer
 - MySQL >= 5.7
 
@@ -63,7 +63,9 @@ php artisan key:generate
 # Cách A: import file dump (nếu bạn có; file này KHÔNG được đưa lên repo)
 mysql -u root -p db_vietphuc < database/dumps/db_vietphuc.sql
 
-# Cách B: chạy migration nếu không có file .sql:
+# Cách B: không có file .sql thì bỏ qua bước import ở trên.
+
+# Dù dùng cách nào cũng chạy migration (với cách A là để thêm các bảng/cột mới hơn bản dump):
 php artisan migrate
 
 # 6. Tạo symbolic link cho storage
@@ -72,3 +74,19 @@ php artisan storage:link
 # 7. Chạy project
 php artisan serve
 ```
+
+## 📥 Nhập sản phẩm hàng loạt từ CSV
+
+Dùng để xây dựng bộ dữ liệu sản phẩm (phục vụ nghiên cứu gợi ý sản phẩm tương tự). File mẫu: `database/data/products_template.csv`.
+
+```bash
+# Chạy thử: kiểm tra file, liệt kê lỗi, KHÔNG ghi vào cơ sở dữ liệu
+php artisan products:import database/data/products_template.csv --dry-run
+
+# Nhập thật
+php artisan products:import database/data/products_template.csv
+```
+
+- Cột bắt buộc: `category`, `name`, `price`. Cột tùy chọn: `description`, `stock`, `material`, `color`, `pattern`, `occasion`, `gender` (`nam`, `nu`, `unisex`), `image`.
+- Sản phẩm trùng tên sẽ được cập nhật, không tạo bản sao; ô để trống không ghi đè dữ liệu đang có.
+- Lưu file ở dạng CSV UTF-8 để không lỗi font tiếng Việt.

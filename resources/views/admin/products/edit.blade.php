@@ -292,6 +292,9 @@
                     </div>
 
 
+                    @include('admin.products._attributes')
+
+
                     <!-- HÌNH ẢNH -->
                     <div class="mb-3">
 
